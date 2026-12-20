@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AnonNET2 is a robust video face anonymization pipeline and VEIL-Bench is a standardized privacy evaluation framework for in-the-wild video.">
+  <meta name="theme-color" content="#071514">
+  <title>AnonNET2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <nav class="nav shell" aria-label="Primary navigation">
+      <a class="brand" href="#top" aria-label="AnonNET2 home">
+        <span class="brand-mark" aria-hidden="true">A2</span>
+        <span>AnonNET<span class="brand-two">2</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span><span class="sr-only">Open menu</span>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+        <a href="#benchmark">VEIL-Bench</a>
+        <a href="#citation">Citation</a>
+        <a class="nav-paper" href="assets/paper/AnonNET2.pdf" target="_blank" rel="noopener">Read paper <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero section-pad">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="shell hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span></span> Video face anonymization · 2026</p>
+          <h1>Privacy that holds up <em>in the wild.</em></h1>
+          <p class="hero-subtitle">AnonNET2 replaces identity, not expression, motion, pose, or scene context, and stays robust when faces turn, shrink, or become partially occluded.</p>
+
+          <div class="authors" aria-label="Authors">
+            <span>Aryan Khurana<sup>1,3</sup></span>
+            <span><a href="https://anilegin.com" target="_blank" rel="noopener">Anil Egin</a><sup>2</sup></span>
+            <span><a href="https://www.michalbalazia.com/" target="_blank" rel="noopener">Michal Balazia</a><sup>1</sup></span>
+            <span>Vinay Chamola<sup>3</sup></span>
+            <span><a href="https://www-sop.inria.fr/members/Antitza.Dantcheva/" target="_blank" rel="noopener">Antitza Dantcheva</a><sup>1</sup></span>
+          </div>
+          <p class="affiliations"><sup>1</sup> Inria, Université Côte d’Azur &nbsp;·&nbsp; <sup>2</sup> Sapienza University of Rome &nbsp;·&nbsp; <sup>3</sup> BITS Pilani</p>
+
+          <div class="institution-logos" aria-label="Affiliated institutions">
+            <div class="institution-logo inria"><img src="assets/images/inria-logo.png" alt="Inria"></div>
+            <div class="institution-logo sapienza"><img src="assets/images/sapienza-logo.png" alt="Sapienza University of Rome"></div>
+            <div class="institution-logo bits"><img src="assets/images/BITS_Pilani-Logo.svg.webp" alt="Birla Institute of Technology and Science, Pilani"></div>
+          </div>
+
+          <div class="hero-actions">
+            <a class="button primary" href="assets/paper/AnonNET2.pdf" target="_blank" rel="noopener">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 2h8l4 4v16H6zM14 2v5h5M9 13h6M9 17h4"/></svg>
+              Read the paper
+            </a>
+            <a class="button secondary" href="#results">
+              Watch results <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-media reveal" data-delay="1">
+          <div class="video-frame hero-video">
+            <video autoplay muted loop playsinline preload="metadata" aria-label="AnonNET2 anonymization example">
+              <source src="assets/videos/02_id07183__DEMWwjLyV0Q__00019.mp4" type="video/mp4">
+            </video>
+            <div class="video-hud" aria-hidden="true">
+              <span><i></i> Anonymized output</span>
+              <span>IN-THE-WILD / 01</span>
+            </div>
+          </div>
+          <div class="hero-stats">
+            <div><strong>3.129</strong><span>Q-Align quality</span></div>
+            <div><strong>5</strong><span>VEIL-Bench test sets</span></div>
+            <div><strong>6/7</strong><span>components upgraded</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="statement section-pad compact">
+      <div class="shell statement-grid reveal">
+        <p class="section-kicker">The idea</p>
+        <h2>Transfer a synthetic identity onto the geometry already present in each frame.</h2>
+        <p>AnonNET2 replaces portrait animation with video-native face swapping. DreamID-V no longer has to invent unseen profile views from a single frontal portrait, the key failure mode of the original AnonNET under large head rotations.</p>
+      </div>
+    </section>
+
+    <section class="method section-pad" id="method">
+      <div class="shell">
+        <div class="section-heading reveal">
+          <div>
+            <p class="section-kicker">01 / Method</p>
+            <h2>Seven stages. Six meaningful upgrades.</h2>
+          </div>
+          <p>From scale-robust face detection to diffusion-based identity transfer, every replacement targets a specific failure mode in unconstrained video.</p>
+        </div>
+
+        <figure class="figure-card reveal">
+          <div class="figure-topline"><span>ANONNET2 / PIPELINE</span><span>FIG. 01</span></div>
+          <img src="assets/images/pipeline.png" alt="The seven-stage AnonNET2 pipeline from scene detection to video reassembly">
+          <figcaption>Scenes are segmented and identities clustered; attributes guide an anonymous face; ArcFace verifies separation; DreamID-V transfers that identity while retaining the original frame geometry.</figcaption>
+        </figure>
+
+        <div class="upgrade-grid">
+          <article class="upgrade-card reveal">
+            <span class="upgrade-number">01</span>
+            <p class="upgrade-label">Detect + cluster</p>
+            <h3>YOLO11-face + ArcFace</h3>
+            <p>More reliable across face scales, with stronger open-set identity embeddings.</p>
+            <div class="swap"><s>RetinaFace · VGGFace2</s><b>Scale-robust</b></div>
+          </article>
+          <article class="upgrade-card reveal" data-delay="1">
+            <span class="upgrade-number">02</span>
+            <p class="upgrade-label">Select + understand</p>
+            <h3>Symmetry + FaceXFormer</h3>
+            <p>Occlusion-aware frame selection and unified attributes from one forward pass.</p>
+            <div class="swap"><s>PnP · DeepFace</s><b>In-the-wild ready</b></div>
+          </article>
+          <article class="upgrade-card reveal" data-delay="2">
+            <span class="upgrade-number">03</span>
+            <p class="upgrade-label">Generate</p>
+            <h3>FLUX.1 [dev]</h3>
+            <p>Higher-fidelity anonymous identities without geometry-conditioned identity leakage.</p>
+            <div class="swap"><s>SD 1.5 + 3 ControlNets</s><b>Prompt only</b></div>
+          </article>
+          <article class="upgrade-card accent reveal" data-delay="3">
+            <span class="upgrade-number">04</span>
+            <p class="upgrade-label">Transfer identity</p>
+            <h3>DreamID-V</h3>
+            <p>Video-native identity transplantation preserves pose, expression, occluders, and scene context.</p>
+            <div class="swap"><s>LIA · LivePortrait</s><b>No view synthesis</b></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="results section-pad" id="results">
+      <div class="shell">
+        <div class="section-heading reveal">
+          <div>
+            <p class="section-kicker">02 / Qualitative results</p>
+            <h2>Identity changes. Performance survives.</h2>
+          </div>
+          <p>Examples span diverse identities, head motion, scale, and recording conditions. Use the controls to pause and inspect individual frames.</p>
+        </div>
+
+        <div class="video-grid">
+          <article class="result-card reveal">
+            <div class="result-meta"><span>Sample 01</span><span>pose + expression</span></div>
+            <video muted loop playsinline controls preload="metadata"><source src="assets/videos/02_id07183__DEMWwjLyV0Q__00019.mp4" type="video/mp4"></video>
+          </article>
+          <article class="result-card reveal" data-delay="1">
+            <div class="result-meta"><span>Sample 02</span><span>profile motion</span></div>
+            <video muted loop playsinline controls preload="metadata"><source src="assets/videos/04_id09010__h9hpWO6fJaU__00274.mp4" type="video/mp4"></video>
+          </article>
+          <article class="result-card reveal">
+            <div class="result-meta"><span>Sample 03</span><span>temporal identity</span></div>
+            <video muted loop playsinline controls preload="metadata"><source src="assets/videos/05_id08737__wpo8da6n1yw__00025.mp4" type="video/mp4"></video>
+          </article>
+          <article class="result-card reveal" data-delay="1">
+            <div class="result-meta"><span>Sample 04</span><span>large head rotation</span></div>
+            <video muted loop playsinline controls preload="metadata"><source src="assets/videos/06_id03281__x8cB3_G9iq4__00134.mp4" type="video/mp4"></video>
+          </article>
+          <article class="result-card reveal">
+            <div class="result-meta"><span>Sample 05</span><span>scene context</span></div>
+            <video muted loop playsinline controls preload="metadata"><source src="assets/videos/07_id01182__drNYd0nPr1E__00098.mp4" type="video/mp4"></video>
+          </article>
+          <article class="result-card reveal" data-delay="1">
+            <div class="result-meta"><span>Sample 06</span><span>appearance fidelity</span></div>
+            <video muted loop playsinline controls preload="metadata"><source src="assets/videos/08_id00612__eXkDDQ0bXDk__00145.mp4" type="video/mp4"></video>
+          </article>
+          <article class="result-card reveal">
+            <div class="result-meta"><span>Sample 07</span><span>in-the-wild motion</span></div>
+            <video muted loop playsinline controls preload="metadata"><source src="assets/videos/09_id07991__vS9rxMrosuw__00106.mp4" type="video/mp4"></video>
+          </article>
+          <article class="result-card reveal" data-delay="1">
+            <div class="result-meta"><span>Sample 08</span><span>identity consistency</span></div>
+            <video muted loop playsinline controls preload="metadata"><source src="assets/videos/10_id00073__wYPcjftuGlA__00079.mp4" type="video/mp4"></video>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="metrics section-pad" id="metrics">
+      <div class="shell">
+        <div class="metrics-title reveal">
+          <p class="section-kicker">03 / Quantitative results</p>
+          <h2>Stronger quality. Better preservation.</h2>
+          <p>Updated results use the new VEIL-Bench videos and official evaluation code. Each comparison below uses the same clips for every method in that table.</p>
+        </div>
+        <div class="metric-grid">
+          <article class="metric-card privacy reveal">
+            <div class="metric-head"><span>Picture quality</span><span>Q-Align MOS ↑ · 240 clips</span></div>
+            <div class="metric-value">3.129</div>
+            <div class="comparison">
+              <div><span>AnonNET2</span><i style="--score:100%"></i><b>3.129</b></div>
+              <div><span>AnonNET</span><i style="--score:80.6%"></i><b>2.523</b></div>
+            </div>
+            <p>A reliable +0.606 gain over AnonNET (95% CI: +0.569 to +0.649), with the highest quality and aesthetics scores among evaluated methods.</p>
+          </article>
+          <article class="metric-card expression reveal" data-delay="1">
+            <div class="metric-head"><span>Background preservation</span><span>Face-masked SSIM ↑ · 251 clips</span></div>
+            <div class="metric-value">0.898</div>
+            <div class="comparison">
+              <div><span>AnonNET2</span><i style="--score:89.8%"></i><b>0.898</b></div>
+              <div><span>AnonNET</span><i style="--score:57.1%"></i><b>0.571</b></div>
+            </div>
+            <p>The confidence ranges do not overlap. Masking the whole head produces the same conclusion: 0.905 versus 0.581.</p>
+          </article>
+          <article class="metric-card quality reveal" data-delay="2">
+            <div class="metric-head"><span>Utility preservation</span><span>238 matched clips</span></div>
+            <div class="triple-metrics">
+              <div><b>0.900</b><span>Identity consistency ↑</span></div>
+              <div><b>2.42°</b><span>Pose error ↓</span></div>
+              <div><b>0.209</b><span>Expression error ↓</span></div>
+            </div>
+            <p>AnonNET records 0.852 consistency, 3.68° pose error, and 0.287 expression error on the identical clip set.</p>
+          </article>
+        </div>
+
+        <div class="results-table-block reveal">
+          <div class="table-heading">
+            <div>
+              <p class="section-kicker">Complete method comparison</p>
+              <h3>Privacy and utility on the same 238 clips</h3>
+            </div>
+            <p>Higher is better for EER and identity consistency; lower is better for rank-1, pose error, and expression error.</p>
+          </div>
+          <div class="table-scroll" role="region" aria-label="Complete privacy and utility comparison" tabindex="0">
+            <table class="results-table">
+              <thead>
+                <tr>
+                  <th scope="col">Method</th>
+                  <th scope="col">T1 EER<br><small>Ada / Mag ↑</small></th>
+                  <th scope="col">T3a EER<br><small>Ada / Mag ↑</small></th>
+                  <th scope="col">T3a rank-1<br><small>Ada / Mag ↓</small></th>
+                  <th scope="col">Identity<br><small>consistency ↑</small></th>
+                  <th scope="col">Pose error<br><small>degrees ↓</small></th>
+                  <th scope="col">Expression<br><small>error ↓</small></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Original</th><td>0.022 / 0.026</td><td>0.088 / 0.083</td><td>0.861 / 0.845</td><td>0.795</td><td>N/A</td><td>N/A</td></tr>
+                <tr class="ours"><th scope="row">AnonNET2 <span>ours</span></th><td><strong>0.442 / 0.441</strong></td><td><strong>0.479 / 0.475</strong></td><td>0.046 / 0.029</td><td>0.900</td><td>2.42</td><td>0.209</td></tr>
+                <tr><th scope="row">AnonNET</th><td>0.418 / 0.403</td><td>0.425 / 0.420</td><td>0.025 / 0.021</td><td>0.852</td><td>3.68</td><td>0.287</td></tr>
+                <tr><th scope="row">DeepPrivacy2</th><td>0.355 / 0.381</td><td>0.408 / 0.400</td><td>0.076 / 0.050</td><td>0.481</td><td>4.20</td><td>0.336</td></tr>
+                <tr><th scope="row">Ablation A</th><td>0.403 / 0.373</td><td>0.416 / 0.412</td><td>0.042 / 0.042</td><td>0.914</td><td>2.56</td><td>0.183</td></tr>
+                <tr><th scope="row">Blur</th><td>0.078 / 0.129</td><td>0.155 / 0.202</td><td>0.639 / 0.382</td><td>N/A</td><td>16.69</td><td>0.317</td></tr>
+                <tr><th scope="row">Pixelation</th><td>0.390 / 0.433</td><td>0.428 / 0.450</td><td>0.029 / 0.029</td><td>N/A</td><td>25.73</td><td>0.836</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note"><strong>Reading the privacy result.</strong> AnonNET2 has the highest EER in all four columns shown. The differences from AnonNET are not statistically significant. T3a uses a gallery clip from a different recording session.</p>
+        </div>
+
+        <div class="results-table-block detail-block reveal">
+          <div class="table-heading">
+            <div>
+              <p class="section-kicker">Fine-grained analysis</p>
+              <h3>What survives anonymization?</h3>
+            </div>
+            <p>Beyond re-identification: identity stability, demographics, facial motion, scene preservation, and perceived quality.</p>
+          </div>
+          <div class="table-scroll" role="region" aria-label="Fine-grained preservation comparison" tabindex="0">
+            <table class="results-table detail-table">
+              <thead>
+                <tr><th scope="col">Measure</th><th scope="col">AnonNET2</th><th scope="col">AnonNET</th><th scope="col">Coverage</th><th scope="col">Direction</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Q-Align quality</th><td><strong>3.129</strong></td><td>2.523</td><td>240 clips</td><td>Higher is better</td></tr>
+                <tr><th scope="row">Face-masked background SSIM</th><td><strong>0.898</strong></td><td>0.571</td><td>251 clips</td><td>Higher is better</td></tr>
+                <tr><th scope="row">Identity consistency</th><td><strong>0.900</strong></td><td>0.852</td><td>238 clips</td><td>Higher is better</td></tr>
+                <tr><th scope="row">Pose error</th><td><strong>2.42°</strong></td><td>3.68°</td><td>238 clips</td><td>Lower is better</td></tr>
+                <tr><th scope="row">Expression error</th><td><strong>0.209</strong></td><td>0.287</td><td>238 clips</td><td>Lower is better</td></tr>
+                <tr><th scope="row">Gender agreement</th><td><strong>97.2%</strong></td><td>90.5%</td><td>Main set</td><td>Higher is better</td></tr>
+                <tr><th scope="row">Ethnicity agreement</th><td><strong>65.5%</strong></td><td>56.7%</td><td>Main set</td><td>Higher is better</td></tr>
+                <tr><th scope="row">Mouth-opening difference</th><td><strong>0.047</strong></td><td>0.063</td><td>232 clips</td><td>Lower is better</td></tr>
+                <tr><th scope="row">Gaze difference</th><td><strong>0.066</strong></td><td>0.085</td><td>232 clips</td><td>Lower is better</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="table-note">Attribute values measure agreement with DeepFace on the original video, not ground truth. Gender against the dataset’s true label is 92.5% for AnonNET2 and 92.9% for AnonNET. Ethnicity preservation remains a limitation.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="benchmark section-pad" id="benchmark">
+      <div class="shell benchmark-grid">
+        <div class="benchmark-copy reveal">
+          <p class="section-kicker">04 / VEIL-Bench</p>
+          <h2>Five views of real-world robustness.</h2>
+          <p>VEIL-Bench expands beyond a single identity test set. Five frozen subsets now probe cross-session privacy, controlled and in-the-wild head angles, non-talking-head scenes, and high-definition visual quality.</p>
+
+          <div class="bench-numbers">
+            <div><strong>5</strong><span>Frozen<br>test sets</span></div>
+            <div><strong>344</strong><span>Added stress-test<br>clips</span></div>
+            <div><strong>81</strong><span>Frames per<br>evaluation clip</span></div>
+          </div>
+
+          <ul class="bench-list">
+            <li><span>01</span> AdaFace and MagFace attackers</li>
+            <li><span>02</span> Frontal, 30°, 60°, and &gt;60° head angles</li>
+            <li><span>03</span> Studio, web, cinematic, and HD footage</li>
+          </ul>
+        </div>
+        <figure class="benchmark-figure reveal" data-delay="1">
+          <div class="figure-topline"><span>VEIL-BENCH / OVERVIEW</span><span>FIG. 02</span></div>
+          <img src="assets/images/VEIL-Bench-light.png" alt="VEIL-Bench dataset construction, unified annotation pipeline, and evaluation axes">
+          <figcaption>VEIL-Bench combines five frozen test sets, a unified annotation pipeline, attacker-based privacy evaluation, utility preservation, and visual-temporal quality assessment.</figcaption>
+        </figure>
+      </div>
+
+      <div class="shell benchmark-datasets reveal">
+        <div class="table-heading">
+          <div>
+            <p class="section-kicker">Dataset composition</p>
+            <h3>From controlled portraits to cinematic scenes.</h3>
+          </div>
+          <p>The expanded benchmark adds 344 clips beyond the 256-clip main set, covering controlled pose, real side angles, non-talking-head footage, and high-definition quality.</p>
+        </div>
+        <div class="dataset-grid">
+          <article class="dataset-card main-set">
+            <div class="dataset-top"><span>01 / MAIN</span><strong>256 clips</strong></div>
+            <h4>VoxCeleb2</h4>
+            <p>Cross-session identity privacy on real, unconstrained interview and speech footage.</p>
+            <dl>
+              <div><dt>Scene</dt><dd>In the wild</dd></div>
+              <div><dt>Video</dt><dd>Variable web quality · 25 fps</dd></div>
+              <div><dt>Tests</dt><dd>T1, T2, T3a · utility</dd></div>
+            </dl>
+          </article>
+          <article class="dataset-card">
+            <div class="dataset-top"><span>02 / POSE</span><strong>96 clips</strong></div>
+            <h4>MEAD</h4>
+            <p>Controlled multiview evaluation with 32 actors at 0°, 30°, and 60°.</p>
+            <dl>
+              <div><dt>Scene</dt><dd>Controlled studio</dd></div>
+              <div><dt>Video</dt><dd>1920×1080 · 30 fps</dd></div>
+              <div><dt>Tests</dt><dd>Angle · expression</dd></div>
+            </dl>
+          </article>
+          <article class="dataset-card">
+            <div class="dataset-top"><span>03 / POSE</span><strong>48 clips</strong></div>
+            <h4>Side-angle VoxCeleb</h4>
+            <p>Real-world profile and extreme head turns sampled at 30–60° and beyond 60°.</p>
+            <dl>
+              <div><dt>Scene</dt><dd>In the wild</dd></div>
+              <div><dt>Video</dt><dd>Variable web quality</dd></div>
+              <div><dt>Tests</dt><dd>Profile · extreme yaw</dd></div>
+            </dl>
+          </article>
+          <article class="dataset-card">
+            <div class="dataset-top"><span>04 / SCENE</span><strong>150 clips</strong></div>
+            <h4>AVA</h4>
+            <p>Non-talking-head movie footage selected for complex scenes, motion, and failure analysis.</p>
+            <dl>
+              <div><dt>Scene</dt><dd>Cinematic · varied</dd></div>
+              <div><dt>Video</dt><dd>Variable movie quality</dd></div>
+              <div><dt>Tests</dt><dd>Quality · robustness</dd></div>
+            </dl>
+          </article>
+          <article class="dataset-card">
+            <div class="dataset-top"><span>05 / QUALITY</span><strong>50 clips</strong></div>
+            <h4>HDTF</h4>
+            <p>High-definition talking-head footage for close inspection of visual quality and detail.</p>
+            <dl>
+              <div><dt>Scene</dt><dd>High-quality portraits</dd></div>
+              <div><dt>Video</dt><dd>720p / 1080p</dd></div>
+              <div><dt>Tests</dt><dd>Fidelity · artifacts</dd></div>
+            </dl>
+          </article>
+        </div>
+        <p class="dataset-note">All benchmark inputs are standardized to fixed 81-frame windows for method and metric comparability. Source resolution is variable for web- and movie-derived sets; MEAD and HDTF provide the controlled high-resolution anchors.</p>
+      </div>
+    </section>
+
+    <section class="abstract section-pad">
+      <div class="shell abstract-grid reveal">
+        <p class="section-kicker">05 / Abstract</p>
+        <div>
+          <h2>Robust anonymization beyond talking heads.</h2>
+          <p>Video face anonymization seeks to replace identifiable faces with synthetic anonymous identities while preserving motion, expression, pose, and overall realism. Existing approaches, including AnonNET, were primarily designed for constrained talking-head footage.</p>
+          <p>AnonNET2 replaces six of the original pipeline’s seven components for reliable in-the-wild anonymization. Its central change is DreamID-V, a Diffusion Transformer-based face swapping model that transfers identity onto the geometry already present in each frame. Alongside YOLO11-face, FaceXFormer, FLUX.1 [dev], and ArcFace verification, this removes the view-synthesis failure mode that appears under large head rotations and occlusions.</p>
+          <p>The paper also introduces VEIL-Bench: five frozen evaluation sets spanning cross-session identity privacy, controlled and real-world head angles, non-talking-head scenes, and high-definition quality. Updated matched-clip experiments show clear gains over AnonNET in perceived quality, background preservation, identity consistency, pose fidelity, and expression fidelity, while attacker-based privacy remains close to chance.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="citation section-pad" id="citation">
+      <div class="shell citation-grid">
+        <div class="citation-copy reveal">
+          <p class="section-kicker">06 / Citation</p>
+          <h2>Build on AnonNET2.</h2>
+          <p>If this work helps your research, please cite the paper. AnonNET2 builds upon our original AnonNET paper, <em>“Now You See Me, Now You Don't”</em>; please also consider citing that work.</p>
+          <a class="button primary" href="assets/paper/AnonNET2.pdf" target="_blank" rel="noopener">Download PDF <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="citation-bibtex-stack reveal" data-delay="1">
+          <div class="bibtex">
+            <div class="bibtex-bar"><span>ANONNET2 / BIBTEX</span><button type="button" class="copy-bibtex" data-copy-target="bibtex-anonnet2">Copy</button></div>
+            <pre><code id="bibtex-anonnet2">@article{khurana2026anonnet2,
+  title   = {AnonNET2: Robust Video Face Anonymization
+             with Standardized Privacy Evaluation},
+  author  = {Khurana, Aryan and Egin, Anil and Balazia,
+             Michal and Chamola, Vinay and Dantcheva, Antitza},
+  year    = {2026}
+}</code></pre>
+          </div>
+          <div class="bibtex prior-work">
+            <div class="bibtex-bar"><span>ANONNET / BIBTEX</span><button type="button" class="copy-bibtex" data-copy-target="bibtex-anonnet">Copy</button></div>
+            <pre><code id="bibtex-anonnet">@inproceedings{egin2025now,
+  title        = {Now You See Me, Now You Don't: A Unified
+                  Framework for Expression Consistent Anonymization
+                  in Talking Head Videos},
+  author       = {Egin, Anil and Tangherloni, Andrea and
+                  Dantcheva, Antitza},
+  booktitle    = {2025 IEEE/CVF International Conference on
+                  Computer Vision Workshops (ICCVW)},
+  pages        = {5984--5993},
+  year         = {2025},
+  organization = {IEEE}
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-grid">
+      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">A2</span><span>AnonNET<span class="brand-two">2</span></span></a>
+      <p>Robust video face anonymization<br>for real-world conditions.</p>
+      <div class="footer-links">
+        <a href="assets/paper/AnonNET2.pdf" target="_blank" rel="noopener">Paper</a>
+        <a href="https://anilegin.github.io/AnonNET-project/" target="_blank" rel="noopener">AnonNET v1</a>
+        <a href="mailto:anilegin@gmail.com">Contact</a>
+      </div>
+    </div>
+    <div class="shell footer-bottom"><span>Research project page · 2026</span><span>Faces shown in the pipeline figure are synthetic.</span></div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
